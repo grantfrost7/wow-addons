@@ -13,6 +13,8 @@ LayerSwap was written by **Adam5288** (version 1.14.58). This copy only changes 
 - **No 10-minute wait to reuse a host:** the original skips a host that moved you for 10 minutes. Now a host is only skipped while you're still on their layer.
 - **Host cycle:** every host that moves you is remembered. Each search asks players who haven't moved you before first, then your past hosts, starting with the one you used longest ago. So when no new host answers, it goes back to your first host, then the next, and round again. You can turn this on or off with the **Cycle past hosts** setting (on by default), next to "Swap button on the mini bar" in Options → AddOns → LayerSwap.
 
+- **No wait after a swap that worked:** the original blocks a new request until 10 s after the last one started, which left about 5 s of waiting after a swap. After a swap that works, you can ask again as soon as you've left the host's party. A request nobody answered still has the 10 s wait.
+- **No panel popup when a swap fails:** when a host was on your layer or the game didn't move you, LayerSwap says so in chat and no longer opens its panel.
 - **Auto accept swaps (new setting, off by default):** in Options → AddOns → LayerSwap, next to "Your guild last". When it's ticked, the party invite from a host that answers your swap request is accepted for you. Only invites from hosts LayerSwap asked during that request are accepted. Hosts already known to be on your layer are skipped, and so are all other invites.
 
 ## Install

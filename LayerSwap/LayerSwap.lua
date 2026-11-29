@@ -2083,6 +2083,7 @@ function Layer.worked(id, now, copy)
   end
   Host.lockAfterSwap(swap.from)
   Who.useHost(swap.inviter)   -- local change: the host goes to the back of the cycle (Who.cycle)
+  Who.workedAt = GetTime()    -- local change: no cooldown before the next request (Who.justSwapped)
   -- not for a move within the number (copy): our layer and the one left look the same, so "its layer" tells nothing
   if not copy then Who.avoidHost(swap.inviter, id, Who.MOVER_FOR) end
   -- "did not move you" may have been said moments before (creatures that disagreed): the host did move us
@@ -2304,6 +2305,7 @@ local function setCurrent(id)
       kept.want and (", asked for " .. kept.want) or ""))
     Host.lockAfterSwap(kept.from)
     Who.useHost(kept.inviter)   -- local change: the host goes to the back of the cycle (Who.cycle)
+    Who.workedAt = GetTime()    -- local change: no cooldown before the next request (Who.justSwapped)
     Who.avoidHost(kept.inviter, id, Who.MOVER_FOR)
     if missed or not FOREVER then   -- 1.14.55: no chat line for a swap on Forever, unless the layer asked for was missed
       say("you are now on " .. layerLabel(id) .. (missed and (" - not the " .. layerLabel(kept.want) .. " you asked for.") or " - the layer stays."))
@@ -2482,6 +2484,12 @@ local STOP_AFTER = 1
 -- seconds (beta 8 Oct 2026: three asks in four seconds from one player). GetTime() of the ask
 -- that was stopped, and of its guild ask.
 local stopped = { at = -1000, guildAt = -1000 }
+-- local change: a swap that worked after the last ask (Who.workedAt, set in Layer.worked) lifts SWAP_COOLDOWN, so the
+-- next request may go as soon as the host's group is left. An ask nobody answered keeps the cooldown.
+function Who.justSwapped()
+  local w = Who.workedAt
+  return w ~= nil and w >= (Who.lastAt or -1000) and w >= stopped.at and (swap == nil or w >= swap.at)
+end
 
 -- Joining a host on another layer moves the player about 1.3 s later (SHARD_TRANSFER, beta
 -- 19 Sep 2026). None within this many seconds: the host stands on the player's own layer - a
@@ -4700,7 +4708,7 @@ local function requestSwap(target, via, leaving, wantNumber)
   end
   if IsInGroup() and not leaving then
     setNotice("You are in a group. Leave it to swap layers.", 10)
-  elseif (swap and now - swap.at < SWAP_COOLDOWN) or now - stopped.at < SWAP_COOLDOWN then
+  elseif not Who.justSwapped() and ((swap and now - swap.at < SWAP_COOLDOWN) or now - stopped.at < SWAP_COOLDOWN) then
     return
   elseif (target and Layer.same(target, current)) or (wantNumber and wantNumber == nwbLayer()) then
     -- said straight out: an older ask still waiting would otherwise hide it
@@ -4739,7 +4747,7 @@ local function requestSwap(target, via, leaving, wantNumber)
         setNotice(line, 5)
         return "held"
       end
-      if now - (Who.lastAt or -1000) < SWAP_COOLDOWN then return end
+      if not Who.justSwapped() and now - (Who.lastAt or -1000) < SWAP_COOLDOWN then return end
       -- a line still in the box (Ask in General) makes way for this ask, as one ask replaced another before
       if Send.pending then Send.drop("replaced") end
       local ok, why = Who.ask({ from = current, want = target, via = via })
@@ -5900,8 +5908,8 @@ local function swapState(now, quiet)
     return Layer.READING, false, false
   else
     local hand = Who.capHand()   -- 1.14.38: the last moves of the hour are counted on the button
-    local ready = not ((swap and now - swap.at < SWAP_COOLDOWN) or now - stopped.at < SWAP_COOLDOWN
-        or now - (Who.lastAt or -1000) < SWAP_COOLDOWN)
+    local ready = (Who.justSwapped() or not ((swap and now - swap.at < SWAP_COOLDOWN) or now - stopped.at < SWAP_COOLDOWN
+        or now - (Who.lastAt or -1000) < SWAP_COOLDOWN))   -- local change: no cooldown after a swap that worked
       and not (Send.restricted() and not Who.can() and Send.repeatLeft(now, (Send.place(now))))
     return (hand and hand <= Who.CAP_WARN) and ("Swap (" .. hand .. " left)") or "Swap layer", ready, false
   end
@@ -7106,8 +7114,9 @@ local function autoLeave(joined)
     leftInfo = { at = GetTime(), layer = current }
     swapGroup, swap, Host.leftSwapAt = false, nil, GetTime()   -- (1.14.50: the game's "You leave the group" comes after)
     C_Timer.After(2, function() log("leftCheck", IsInGroup() and "still in a group" or "out") end)
-    panel = panel or buildPanel()
-    if not panel:IsShown() then panel:Show() end
+    -- local change: said in chat; the panel no longer opens by itself
+    say(Who.capLeft() > 0 and ("the game did not move you - the hour's swaps are used. Next swap in " .. clock(Who.capLeft()) .. ".")
+      or "the game did not move you. LayerSwap left the group - click Swap layer to try again.")
     refresh()
     return
   end
@@ -7180,9 +7189,7 @@ local function autoLeave(joined)
   end
   -- 1.14.57: that join was the hour's last (it counts, Who.CAP): the panel shows the wait, not "ask again"
   if not (FOREVER and Who.capLeft() > 0) then setNotice(line, 60) end
-  say(chat)
-  panel = panel or buildPanel()
-  if not panel:IsShown() then panel:Show() end
+  say((string.gsub(chat, " in the panel", "")))   -- local change: chat only; the panel no longer opens by itself
   refresh()
 end
 
