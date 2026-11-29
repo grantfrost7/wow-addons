@@ -11,7 +11,7 @@ LayerSwap was written by **Adam5288** (version 1.14.58). This copy only changes 
 - **Hosting:** off by default. It turns off at every login and after every swap that works. You can still turn it on yourself with the Host button or `/ls host`.
 - **Leaving the host's party:** 1.5 s after joining instead of 4 s.
 - **No 10-minute wait to reuse a host:** the original skips a host that moved you for 10 minutes. Now a host is only skipped while you're still on their layer.
-- **Host cycle:** every host that moves you is remembered. Each search asks players who haven't moved you before first, then your past hosts, starting with the one you used longest ago. So when no new host answers, it goes back to your first host, then the next, and round again.
+- **Host cycle:** every host that moves you is remembered. Each search asks players who haven't moved you before first, then your past hosts, starting with the one you used longest ago. So when no new host answers, it goes back to your first host, then the next, and round again. You can turn this on or off with the **Cycle past hosts** setting (on by default), next to "Swap button on the mini bar" in Options → AddOns → LayerSwap.
 
 - **Auto accept swaps (new setting, off by default):** in Options → AddOns → LayerSwap, next to "Your guild last". When it's ticked, the party invite from a host that answers your swap request is accepted for you. Only invites from hosts LayerSwap asked during that request are accepted. Hosts already known to be on your layer are skipped, and so are all other invites.
 

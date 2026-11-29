@@ -4390,7 +4390,7 @@ function Who.fresh(names)
   for _, name in ipairs(names) do
     local e = book[string.match(name, "^([^%-]+)") or name]
     if e and type(e.gone) == "number" and time() - e.gone < Who.GONE_FOR then e = nil end   -- not found lately (Who.notPlaying)
-    if not asked[name] or e or Who.usedAt(name) then keep[#keep + 1] = name end   -- local change: past hosts always stay
+    if not asked[name] or e or (Who.cycleOn() and Who.usedAt(name)) then keep[#keep + 1] = name end   -- local change: past hosts stay (Who.cycle)
   end
   return keep
 end
@@ -4435,6 +4435,9 @@ end
 -- A search asks players who never moved us first, and the hosts that did last, the one used longest ago first - so when
 -- no new host answers, the first host is used again, then the next, and so on round. Kept 7 days, the newest 200.
 Who.USED_FOR, Who.USED_MAX = 7 * 86400, 200
+-- the box Cycle past hosts, on to start (kept as false when off); off, the search orders and filters as the original.
+-- The hosts are noted either way, so the cycle is ready when the box is ticked again
+function Who.cycleOn() return LayerSwapDB.cycle ~= false end
 function Who.usedAt(name)
   local used = LayerSwapDB.used
   if type(used) ~= "table" or isSecret(name) or type(name) ~= "string" then return nil end
@@ -4460,6 +4463,7 @@ function Who.useHost(name)
   log("cycle", "used", name, #list .. " hosts in the cycle")
 end
 function Who.cycle(names)
+  if not Who.cycleOn() then return names end
   local fresh, past = {}, {}
   for _, name in ipairs(names) do
     if Who.usedAt(name) then past[#past + 1] = name else fresh[#fresh + 1] = name end
@@ -6882,6 +6886,13 @@ do
         log("miniSwap", on and "on" or "off")
         if mini then layoutMini(mini); refreshMini() end
       end, true)
+    -- local change: Cycle past hosts (Who.cycle), on to start; beside the bar's Swap button, the one free place on the page
+    check("Cycle", "Cycle past hosts", "New hosts first, then old ones, oldest first.",
+      Who.cycleOn,
+      function(on)
+        if on then LayerSwapDB.cycle = nil else LayerSwapDB.cycle = false end
+        log("cycle", on and "on" or "off")
+      end, true, 344)
     check("Minimap", "Minimap button", "Left-click opens the panel, right-click a menu.",
       minimapShown, function(on) if on ~= minimapShown() then toggleMinimap() end end, true)
     -- 1.14.50: the game's group lines of a swap in chat (Host.quietLine), off to start
@@ -6999,6 +7010,7 @@ do
       LayerSwapDB.newOnly, LayerSwapDB.skipNear, LayerSwapDB.skipNearYards, LayerSwapDB.miniBackground = nil, nil, nil, nil
       LayerSwapDB.autoLeave = nil
       LayerSwapDB.autoAccept = nil   -- local change: Auto accept swaps off, as a new install has it
+      LayerSwapDB.cycle = nil        -- local change: Cycle past hosts on, as a new install has it
       if not Layer.selfRead() then log("selfRead", "on") end
       LayerSwapDB.selfRead = nil
       if miniOneLine() then log("miniOneLine", "off") end
