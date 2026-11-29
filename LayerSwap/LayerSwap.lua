@@ -6842,12 +6842,19 @@ do
         function(v) return v .. " yards" end)
       y = y - 8   -- hosting above, swapping below
       -- Your guild last (1.14.25; Adam, 15 Nov 2026): on to start; see Who.guildFallback
-      check("GuildLast", "Your guild last", "For Swap layer only: your guild is asked last, when no one else invites.",
+      check("GuildLast", "Your guild last", "Asked last, when no one else invites.",
         Who.guildFallback,
         function(on)
           if on then LayerSwapDB.guildLast = nil else LayerSwapDB.guildLast = false end
           log("guildLast", on and "on" or "off")
         end, true)
+      -- local change: Auto accept swaps, off to start - a host's invite during our own ask is accepted at once
+      check("AutoAccept", "Auto accept swaps", "Joins a host's invite during your swap.",
+        function() return LayerSwapDB.autoAccept == true end,
+        function(on)
+          LayerSwapDB.autoAccept = on and true or nil
+          log("autoAccept", on and "on" or "off")
+        end, true, 344)
     end
     y = y - 8   -- the looks below
     check("MiniBar", "Mini bar", "The small bar with your layer. Click it to open the panel.",
@@ -6991,6 +6998,7 @@ do
       LayerSwapDB.guildLast = nil
       LayerSwapDB.newOnly, LayerSwapDB.skipNear, LayerSwapDB.skipNearYards, LayerSwapDB.miniBackground = nil, nil, nil, nil
       LayerSwapDB.autoLeave = nil
+      LayerSwapDB.autoAccept = nil   -- local change: Auto accept swaps off, as a new install has it
       if not Layer.selfRead() then log("selfRead", "on") end
       LayerSwapDB.selfRead = nil
       if miniOneLine() then log("miniOneLine", "off") end
@@ -7667,6 +7675,17 @@ f:SetScript("OnEvent", function(_, ev, a1, a2, a3, a4, _, a6, zoneChannelID, a8,
         end
       end
       Who.seenWarn(name)
+      -- local change: Auto accept swaps - the invite of the host this ask reached, not one known to stand on our layer,
+      -- is accepted at once and its window closed (again next frame: the game may show it after this handler)
+      if LayerSwapDB.autoAccept and not (seen or sameShard) and swap.inviter == name and Who.reached(name)
+         and not IsInGroup() and type(AcceptGroup) == "function" then
+        pcall(AcceptGroup)
+        log("autoAccept", name, string.format("%.1f s after asking", now - swap.at))
+        if type(StaticPopup_Hide) == "function" then
+          pcall(StaticPopup_Hide, "PARTY_INVITE")
+          C_Timer.After(0, function() pcall(StaticPopup_Hide, "PARTY_INVITE") end)
+        end
+      end
       refresh()
     end
     if FOREVER then Host.inviteFrame(name, t0, upBefore) end
