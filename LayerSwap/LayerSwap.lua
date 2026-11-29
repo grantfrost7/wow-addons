@@ -2082,6 +2082,7 @@ function Layer.worked(id, now, copy)
     log("sameShardWrong", swap.inviter, "marked same shard and moved us", "no invite declined for it this session")
   end
   Host.lockAfterSwap(swap.from)
+  Who.useHost(swap.inviter)   -- local change: the host goes to the back of the cycle (Who.cycle)
   -- not for a move within the number (copy): our layer and the one left look the same, so "its layer" tells nothing
   if not copy then Who.avoidHost(swap.inviter, id, Who.MOVER_FOR) end
   -- "did not move you" may have been said moments before (creatures that disagreed): the host did move us
@@ -2302,6 +2303,7 @@ local function setCurrent(id)
     log("swapped", kept.from, id, string.format("%.1f s after joining%s, read after the group ended", now - kept.joinedAt,
       kept.want and (", asked for " .. kept.want) or ""))
     Host.lockAfterSwap(kept.from)
+    Who.useHost(kept.inviter)   -- local change: the host goes to the back of the cycle (Who.cycle)
     Who.avoidHost(kept.inviter, id, Who.MOVER_FOR)
     if missed or not FOREVER then   -- 1.14.55: no chat line for a swap on Forever, unless the layer asked for was missed
       say("you are now on " .. layerLabel(id) .. (missed and (" - not the " .. layerLabel(kept.want) .. " you asked for.") or " - the layer stays."))
@@ -4220,7 +4222,7 @@ function Who.avoided(name)
   if not e then return false end
   local now = GetTime()
   if now > e.untilAt then Who.avoid[key] = nil; return false end
-  if e.moverUntil and now <= e.moverUntil and Layer.private() then return true end
+  -- local change: no 10-minute skip for a host that moved us - it is left out only while we stand on its layer
   return current ~= nil and Layer.same(e.layer, current)
 end
 -- whether the guild a who row names is the player's own: the same name, or the name with a realm behind it
@@ -4289,8 +4291,8 @@ function Who.results()
   if guildNow then Who.markGuild(p, names, found > 0 and "lately" or "only") end
   p.full, p.before = n >= Who.LIST_CAP, before
   if p.slice == 0 then Who.zoneFull[p.zone or "?"] = p.full end
-  names = Who.known(names)
-  p.later = #later > 0 and Who.known(later) or nil
+  names = Who.cycle(Who.known(names))   -- local change: past hosts last, oldest first (Who.cycle)
+  p.later = #later > 0 and Who.cycle(Who.known(later)) or nil
   p.names, p.total, p.queue = names, total, {}
   for i, name in ipairs(names) do p.queue[i] = name end
   -- 1.14.24, logged once a session: whether the game gives the player's own guild, and how many rows name one - when it
@@ -4388,7 +4390,7 @@ function Who.fresh(names)
   for _, name in ipairs(names) do
     local e = book[string.match(name, "^([^%-]+)") or name]
     if e and type(e.gone) == "number" and time() - e.gone < Who.GONE_FOR then e = nil end   -- not found lately (Who.notPlaying)
-    if not asked[name] or e then keep[#keep + 1] = name end
+    if not asked[name] or e or Who.usedAt(name) then keep[#keep + 1] = name end   -- local change: past hosts always stay
   end
   return keep
 end
@@ -4427,6 +4429,46 @@ function Who.known(names)
   log("who", "known hosts first", #first)
   for _, name in ipairs(rest) do first[#first + 1] = name end
   return first
+end
+
+-- local change: the cycle of hosts. Every host that moved us is noted (LayerSwapDB.used[name] = time of its last move).
+-- A search asks players who never moved us first, and the hosts that did last, the one used longest ago first - so when
+-- no new host answers, the first host is used again, then the next, and so on round. Kept 7 days, the newest 200.
+Who.USED_FOR, Who.USED_MAX = 7 * 86400, 200
+function Who.usedAt(name)
+  local used = LayerSwapDB.used
+  if type(used) ~= "table" or isSecret(name) or type(name) ~= "string" then return nil end
+  local at = used[string.match(name, "^([^%-]+)") or name]
+  return type(at) == "number" and at or nil
+end
+function Who.useHost(name)
+  if isSecret(name) or type(name) ~= "string" or name == "" then return end
+  local used = LayerSwapDB.used
+  if type(used) ~= "table" then used = {}; LayerSwapDB.used = used end
+  -- a little later than every other entry, so two moves in the same second still keep their order
+  local now = time()
+  for _, at in pairs(used) do if type(at) == "number" and at >= now then now = at + 0.001 end end
+  used[string.match(name, "^([^%-]+)") or name] = now
+  local list = {}
+  for key, at in pairs(used) do
+    if type(at) ~= "number" or time() - at > Who.USED_FOR then used[key] = nil else list[#list + 1] = key end
+  end
+  if #list > Who.USED_MAX then
+    table.sort(list, function(a, b) return used[a] > used[b] end)
+    for i = Who.USED_MAX + 1, #list do used[list[i]] = nil end
+  end
+  log("cycle", "used", name, #list .. " hosts in the cycle")
+end
+function Who.cycle(names)
+  local fresh, past = {}, {}
+  for _, name in ipairs(names) do
+    if Who.usedAt(name) then past[#past + 1] = name else fresh[#fresh + 1] = name end
+  end
+  if #past == 0 then return names end
+  table.sort(past, function(a, b) return Who.usedAt(a) < Who.usedAt(b) end)
+  log("cycle", #fresh .. " new first", #past .. " past hosts after, oldest first: " .. past[1])
+  for _, name in ipairs(past) do fresh[#fresh + 1] = name end
+  return fresh
 end
 
 -- 1.14.14: "No player named 'X' is currently playing." - the game's own line for a whisper it could not deliver, in
