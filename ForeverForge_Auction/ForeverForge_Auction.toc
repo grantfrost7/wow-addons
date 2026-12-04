@@ -1,0 +1,58 @@
+## Interface: 16001
+## Title: ForeverForge Auction
+## Notes: A faster, simpler auction house: instant browsing, upgrade comparison, one-click buying, a mouse-wheel sniper and rule-based posting.
+## Author: Walord
+## Version: 2.8.19
+## OptionalDeps: ForeverForge
+## SavedVariables: ForeverForgeAuctionDB
+## SavedVariablesPerCharacter: ForeverForgeAuctionCharDB
+## IconTexture: Interface\AddOns\ForeverForge\Media\Textures\Logo
+## X-License: All Rights Reserved
+## X-Donate: https://ko-fi.com/walord
+## Category: Auction House
+## Category-enUS: Auction House
+## Category-deDE: Auktionshaus
+## Category-esES: Casa de subastas
+## Category-esMX: Casa de subastas
+## Category-frFR: Hôtel des ventes
+## Category-itIT: Casa d'aste
+## Category-koKR: 경매장
+## Category-ptBR: Casa de Leilões
+## Category-ruRU: Аукцион
+## Category-zhCN: 拍卖行
+## Category-zhTW: 拍賣場
+
+CoreCheck.lua
+Core.lua
+Query.lua
+Upgrade.lua
+Buy.lua
+Sniper.lua
+Post.lua
+Mail.lua
+PostLog.lua
+Paid.lua
+Market.lua
+Market\MarketTab.lua
+Auctionator.lua
+Share.lua
+DEVerified.lua
+Usage.lua
+UI\Kit.lua
+UI\Window.lua
+UI\Browse.lua
+UI\Sniper.lua
+UI\SniperSaved.lua
+UI\MarketView.lua
+UI\PostView.lua
+UI\AskPost.lua
+UI\MyAuctions.lua
+UI\MailPanel.lua
+UI\SoldView.lua
+UI\LiveBoard.lua
+UI\History.lua
+UI\SellHold.lua
+UI\CopyList.lua
+Tooltip.lua
+Settings.lua
+Init.lua

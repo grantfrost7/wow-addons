@@ -1,0 +1,10 @@
+## Interface: 16001, 120100, 50504, 40402, 30405, 20506, 11509
+## Title: FrostScraper
+## Notes: Records Auction House prices of enchanting materials to SavedVariables for external export.
+## Author: Frost
+## Version: 1.0.0
+## IconTexture: 132858
+## Category: Auction
+## SavedVariables: FrostScraperDB
+
+FrostScraper.lua

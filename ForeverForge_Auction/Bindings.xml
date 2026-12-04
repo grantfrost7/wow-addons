@@ -1,0 +1,8 @@
+<Bindings>
+    <Binding name="FOREVERFORGE_AUCTION_NEXT" header="FOREVERFORGE_AUCTION" category="ADDONS">
+        if ForeverForgeAuction and ForeverForgeAuction.BindingNext then ForeverForgeAuction.BindingNext() end
+    </Binding>
+    <Binding name="FOREVERFORGE_AUCTION_PASS" category="ADDONS">
+        if ForeverForgeAuction and ForeverForgeAuction.BindingPass then ForeverForgeAuction.BindingPass() end
+    </Binding>
+</Bindings>

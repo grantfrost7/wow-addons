@@ -1,0 +1,106 @@
+## Interface: 16001
+## Title: ForeverForge
+## Notes: Core of the ForeverForge suite: shared theme, settings window, module registry, search and automations (quests, vendors, junk, repairs, loot) and a shop window that buys any amount.
+## Author: Walord
+## Version: 2.9.17
+## SavedVariables: ForeverForgeDB, ForeverForgeSurveyDB, ForeverForgeAltsDB
+## SavedVariablesPerCharacter: ForeverForgeCharDB
+## X-License: All Rights Reserved
+## X-Donate: https://ko-fi.com/walord
+## X-Discord: https://discord.gg/W25QqpFcXM
+## IconTexture: Interface\AddOns\ForeverForge\Media\Textures\Logo
+
+Libs/LibStub/LibStub.lua
+Libs/CallbackHandler-1.0/CallbackHandler-1.0.lua
+Libs/LibSharedMedia-3.0/LibSharedMedia-3.0.lua
+
+Core/Compat.lua
+Core/Errors.lua
+Core/Media.lua
+Skins/Classic.lua
+Skins/Starship.lua
+Skins/Aurora.lua
+Core/Defaults.lua
+Core/Serialize.lua
+Core/Config.lua
+Core/AltStore.lua
+Core/Registry.lua
+Core/Scale.lua
+Core/Usage.lua
+Core/Manifest.lua
+Core/VersionCheck.lua
+Core/Peers.lua
+Core/Net.lua
+Core/Survey.lua
+Core/AuctionAlert.lua
+Core/AutoQuest.lua
+Core/Automations.lua
+Core/VendorPrices.lua
+Core/NoDisenchant.lua
+Core/Reputation.lua
+Core/Tweaks.lua
+Core/QuestMarks.lua
+Core/Supplies.lua
+Core/Reminders.lua
+Core/Upgrade.lua
+Core/Inventory.lua
+Core/Mail.lua
+Core/ItemTooltip.lua
+Core/Accounts.lua
+Core/AltCapture.lua
+Core/Alts.lua
+Core/AltTooltip.lua
+Core/AltProbe.lua
+Core/AltCheck.lua
+Core/Bust.lua
+Core/Narrator.lua
+Core/FastLoot.lua
+Core/BetaTest.lua
+Core/BlizzardBags.lua
+Core/Setup.lua
+Core/UIScale.lua
+Core/Windows.lua
+Core/LegacyFix.lua
+Core/FlightTimer.lua
+Core/Locks.lua
+Core/WorldRefresh.lua
+Core/LootRoll.lua
+Core/MoveFade.lua
+Core/QuickSettings.lua
+Core/TipsData.lua
+Core/ItemIndex.lua
+Core/ProfMats.lua
+Core/ChatClean.lua
+Core/PetFoodData.lua
+Core/Shops.lua
+Core/Library.lua
+
+UI/Widgets.lua
+UI/ItemSearch.lua
+UI/Window.lua
+UI/Community.lua
+UI/Transfer.lua
+UI/Tips.lua
+UI/ItemTooltipPage.lua
+UI/ChatCleanPage.lua
+UI/ErrorsPage.lua
+UI/AltsPage.lua
+UI/AltsFind.lua
+UI/ShopFinder.lua
+UI/SetupWindow.lua
+UI/Settings.lua
+UI/Search.lua
+UI/MinimapButton.lua
+UI/ShowHide.lua
+UI/LibraryBooks.lua
+UI/SkinNotice.lua
+UI/BetaEnd.lua
+UI/AltsWelcome.lua
+UI/PopupAtMouse.lua
+
+Vendor/Core.lua
+Vendor/Dialog.lua
+Vendor/Window.lua
+Vendor/Init.lua
+
+Core/Init.lua

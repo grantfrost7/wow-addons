@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: ForeverForge Frost
+## Notes: Adds a DE Values tab to ForeverForge Auction: live disenchant values (Arcane Salvager, after AH cut) from FrostScraper prices, and sets your level-range sniper targets from them.
+## Author: Frost
+## Version: 1.7.1
+## Dependencies: ForeverForge, ForeverForge_Auction, FrostScraper
+## SavedVariables: ForeverForgeFrostDB
+## IconTexture: Interface\AddOns\ForeverForge\Media\Textures\Logo
+
+Core.lua
+Profit.lua
+Guard.lua
+Tooltip.lua
+Wide.lua
+Board.lua
+UI.lua

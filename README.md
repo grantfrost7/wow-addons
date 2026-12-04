@@ -1,10 +1,36 @@
 # WoW Forever addons
 
-A modified copy of **LayerSwap** for WoW Forever.
+Addons for WoW Forever:
+
+- **ForeverForge Frost** with the ForeverForge addons it needs, and **FrostScraper**
+- A modified copy of **LayerSwap**
+
+## ForeverForge Frost
+
+**ForeverForge Frost** (version 1.7.1) adds a **DE Values** tab to ForeverForge Auction. It shows live disenchant values for Uncommon armor and weapons (with the Arcane Salvager buff, after the 5% AH cut), priced from FrostScraper's Auction House scan. From those values it sets the max price of your level-range sniper targets in ForeverForge Auction. Slash command: `/fffrost`.
+
+It needs these addons, which are all in this repo:
+
+| Folder | What it is |
+| --- | --- |
+| `ForeverForgeFrost` | The DE Values tab and sniper prices. |
+| `FrostScraper` | Records Auction House prices of enchanting materials. Slash command: `/frost`. |
+| `ForeverForge` | Core of the ForeverForge suite, version 2.9.17, by **Walord**. |
+| `ForeverForge_Auction` | The ForeverForge auction house, version 2.8.19, by **Walord**. |
+
+ForeverForge and ForeverForge Auction were written by Walord ([Discord](https://discord.gg/W25QqpFcXM), [Ko-fi](https://ko-fi.com/walord)). They're included here only so ForeverForge Frost works out of the box.
+
+### Install
+
+1. Click the green **Code** button above, then **Download ZIP**.
+2. Open the zip and copy the `ForeverForge`, `ForeverForge_Auction`, `ForeverForgeFrost` and `FrostScraper` folders into `World of Warcraft\_forever_\Interface\AddOns\`. Replace any folders you already have.
+3. Start the game, or type `/reload` if it's already running.
+
+## LayerSwap
 
 LayerSwap was written by **Adam5288** (version 1.14.58). This copy only changes a few settings.
 
-## What's changed
+### What's changed
 
 - **Swaps per hour:** up to 100 instead of 16. The game itself may still refuse a move after 16 in an hour.
 - **Swapping in combat:** allowed. The original blocks requests during a fight and for 6 s after.
@@ -17,7 +43,7 @@ LayerSwap was written by **Adam5288** (version 1.14.58). This copy only changes 
 - **No panel popup when a swap fails:** when a host was on your layer or the game didn't move you, LayerSwap says so in chat and no longer opens its panel.
 - **Auto accept swaps (new setting, off by default):** in Options → AddOns → LayerSwap, next to "Your guild last". When it's ticked, the party invite from a host that answers your swap request is accepted for you. Only invites from hosts LayerSwap asked during that request are accepted. Hosts already known to be on your layer are skipped, and so are all other invites.
 
-## Install
+### Install
 
 1. Click the green **Code** button above, then **Download ZIP**.
 2. Open the zip and copy the `LayerSwap` folder into `World of Warcraft\_forever_\Interface\AddOns\`. If you already have LayerSwap, replace that folder.

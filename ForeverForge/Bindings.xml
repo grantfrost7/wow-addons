@@ -1,0 +1,11 @@
+<Bindings>
+    <Binding name="FOREVERFORGE_LOCKALL" header="FOREVERFORGE" category="ADDONS">
+        if ForeverForge and ForeverForge.Locks and ForeverForge.Locks.Toggle then ForeverForge.Locks.Toggle() end
+    </Binding>
+    <Binding name="FOREVERFORGE_SHOPFINDER" category="ADDONS">
+        if ForeverForge and ForeverForge.ShopFinder then ForeverForge.ShopFinder:Toggle() end
+    </Binding>
+    <Binding name="FOREVERFORGE_BIGTEXT" category="ADDONS">
+        if ForeverForge and ForeverForge.TextSize then ForeverForge.TextSize.Toggle() end
+    </Binding>
+</Bindings>
