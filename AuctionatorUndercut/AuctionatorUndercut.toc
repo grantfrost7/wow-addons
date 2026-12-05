@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Auctionator Undercut
+## Notes: Adds an Undercut button and Auto-refresh to Auctionator's Selling tab. Settings: /undercut
+## Version: 1.0
+## Dependencies: Auctionator
+## SavedVariables: AuctionatorUndercutDB
+
+Undercut.lua

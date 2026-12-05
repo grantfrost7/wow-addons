@@ -4,6 +4,7 @@ Addons for WoW Forever:
 
 - **ForeverForge Frost** with the ForeverForge addons it needs, and **FrostScraper**
 - A modified copy of **LayerSwap**
+- **Auctionator Undercut**, an add-on for Auctionator
 
 ## ForeverForge Frost
 
@@ -50,3 +51,18 @@ LayerSwap was written by **Adam5288** (version 1.14.58). This copy only changes 
 3. Start the game, or type `/reload` if it's already running.
 
 Updating LayerSwap from CurseForge will replace this copy with the original.
+
+## Auctionator Undercut
+
+**Auctionator Undercut** (version 1.0) adds two things to Auctionator's **Selling** tab. It needs [Auctionator](https://www.curseforge.com/wow/addons/auctionator).
+
+- **Undercut button**, next to Post: sets the buyout to the current lowest Auction House price minus 1 copper and posts 5 of the item for 8 hours in one click (fewer if you have less). It uses Auctionator's normal Post, so its low-price warnings still apply. If you still have more of the item, it's selected again so you can click again.
+- **Auto-refresh checkbox**, next to the refresh button: re-checks prices every 2 seconds while the tab is open, and plays an airhorn when someone lists the item cheaper than your cheapest auction. The airhorn sound comes from ForeverAuras; without it you hear the raid warning sound instead.
+
+You can change the undercut amount, how many items each click posts, the duration (2, 8 or 24 hours), the refresh pace and the airhorn in Options → AddOns → Auctionator Undercut, or with `/undercut`.
+
+### Install
+
+1. Click the green **Code** button above, then **Download ZIP**.
+2. Open the zip and copy the `AuctionatorUndercut` folder into `World of Warcraft\_forever_\Interface\AddOns\`.
+3. Start the game, or type `/reload` if it's already running.
