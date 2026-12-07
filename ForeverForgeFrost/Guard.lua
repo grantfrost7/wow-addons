@@ -7,8 +7,8 @@
     Sniper:Start refuses (so a keybind can't start it either). A running
     sniper is left alone - STOP always works.
 
-    FrostScraper's scan when the AH opens, RESCAN MATS, and ForeverForge's
-    15-minute full scan all refresh the data and turn GO back on.
+    RESCAN MATS (mats are only scanned when you press it) and ForeverForge's
+    15-minute full scan refresh the data and turn GO back on.
 -------------------------------------------------------------------------------]]
 
 if not (ForeverForge and ForeverForgeAuction and ForeverForgeFrost and ForeverForgeAuction.Sniper) then return end

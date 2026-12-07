@@ -7,6 +7,11 @@
     Shown on the Sniper tab's status line next to "Bought N for X", and said
     in chat when the run stops. Lifetime totals are kept in ForeverForgeFrostDB.
 
+    The find the wheel offers next gets its own estimate too (1.7.2): its
+    disenchant value minus its price, added to the "Next:" line (Sniper tab
+    and Live Board) before you spin - for the whole listing once its count is
+    known, per item ("ea") until then.
+
     Only green armor and weapons of required level 21-60 have a value; other
     purchases are counted as "not valued" and left out of the profit.
 -------------------------------------------------------------------------------]]
@@ -65,6 +70,39 @@ function Frost.ProfitText()
     local text = "est. profit " .. signedMoney(run.profit)
     if run.unvalued > 0 then text = text .. string.format(" (%d not valued)", run.unvalued) end
     return text
+end
+
+--- Estimated profit of the find the wheel offers next (copper), and true
+--- when it is per item because the listing's count isn't known yet; nil
+--- when the item has no disenchant value (not a green armor or weapon of a
+--- level on the table, or mats not priced).
+function Frost.FindProfit(info)
+    local e = info and info.find
+    if type(e) ~= "table" then return nil end
+    local itemID = e.itemID or (type(e.key) == "table" and e.key.itemID)
+    if not itemID then return nil end
+    local value = Frost.ItemValue(itemID)
+    if not value then return nil end
+    if info.qty and info.total then return value * info.qty - info.total, false end
+    if info.each then return value - info.each, true end
+    return nil
+end
+
+-- "Next: Indomitable Gauntlets · 2g 50s 0c ea · x1 · 2g 50s 0c · target: ... · est. profit +1g 10s"
+-- Sniper.FindInfoText makes that line for the Sniper tab, the Live Board and
+-- its tooltip, so the estimate is added there.
+local findInfoText = Sniper.FindInfoText
+if findInfoText and Sniper.FindInfo then
+    Sniper.FindInfoText = function(info)
+        info = info or Sniper.FindInfo()
+        local text = findInfoText(info)
+        if not text then return nil end
+        local ok, profit, perItem = pcall(Frost.FindProfit, info)
+        if ok and profit then
+            text = text .. "  \194\183  est. profit " .. signedMoney(profit) .. (perItem and " ea" or "")
+        end
+        return text
+    end
 end
 
 -- Every purchase: Sniper.Note("bought", ...) runs right after the purchase

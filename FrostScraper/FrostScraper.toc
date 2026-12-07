@@ -2,7 +2,7 @@
 ## Title: FrostScraper
 ## Notes: Records Auction House prices of enchanting materials to SavedVariables for external export.
 ## Author: Frost
-## Version: 1.0.0
+## Version: 1.0.1
 ## IconTexture: 132858
 ## Category: Auction
 ## SavedVariables: FrostScraperDB

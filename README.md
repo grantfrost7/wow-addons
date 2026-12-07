@@ -8,18 +8,36 @@ Addons for WoW Forever:
 
 ## ForeverForge Frost
 
-**ForeverForge Frost** (version 1.7.1) adds a **DE Values** tab to ForeverForge Auction. It shows live disenchant values for Uncommon armor and weapons (with the Arcane Salvager buff, after the 5% AH cut), priced from FrostScraper's Auction House scan. From those values it sets the max price of your level-range sniper targets in ForeverForge Auction. Slash command: `/fffrost`.
+**ForeverForge Frost** (version 1.7.3) adds a **DE Values** tab to ForeverForge Auction. It shows live disenchant values for Uncommon armor and weapons (with the Arcane Salvager buff, after the 5% AH cut), priced from FrostScraper's Auction House scan. From those values it sets the max price of your level-range sniper targets in ForeverForge Auction. Slash command: `/fffrost`.
+
+- **Profit of the next find:** the sniper's "Next:" line (Sniper tab and Live Board) shows the find's disenchant value minus its price before you buy it. It's for the whole listing once the count is known, and per item ("ea") until then.
+- **Mats are scanned only when you ask:** press **RESCAN MATS** on the DE Values tab, or type `/frost scan`. Nothing scans by itself when the Auction House opens or when you open the Sniper or DE Values tab.
 
 It needs these addons, which are all in this repo:
 
 | Folder | What it is |
 | --- | --- |
 | `ForeverForgeFrost` | The DE Values tab and sniper prices. |
-| `FrostScraper` | Records Auction House prices of enchanting materials. Slash command: `/frost`. |
-| `ForeverForge` | Core of the ForeverForge suite, version 2.9.17, by **Walord**. |
+| `FrostScraper` | Records Auction House prices of enchanting materials, version 1.0.1. Slash command: `/frost`. It no longer scans by itself when the Auction House opens. |
+| `ForeverForge` | Core of the ForeverForge suite, version 2.9.17, by **Walord**, with some defaults changed (see below). |
 | `ForeverForge_Auction` | The ForeverForge auction house, version 2.8.19, by **Walord**. |
 
 ForeverForge and ForeverForge Auction were written by Walord ([Discord](https://discord.gg/W25QqpFcXM), [Ko-fi](https://ko-fi.com/walord)). They're included here only so ForeverForge Frost works out of the box.
+
+This copy of ForeverForge changes only the default of these settings, from on to off. You can turn any of them back on in its settings.
+
+- Core extras
+- Skins notice at login
+- Alt + right-click opens settings
+- Offer my setup on new characters
+- Portrait flies in (NPC portraits)
+- Sync with linked accounts automatically
+- Small bug reporter
+- Version checking
+- Show who uses ForeverForge
+- Help map WoW Forever
+- Alt-aware features
+- Share vendors with other ForeverForge users
 
 ### Install
 
@@ -54,10 +72,11 @@ Updating LayerSwap from CurseForge will replace this copy with the original.
 
 ## Auctionator Undercut
 
-**Auctionator Undercut** (version 1.0) adds two things to Auctionator's **Selling** tab. It needs [Auctionator](https://www.curseforge.com/wow/addons/auctionator).
+**Auctionator Undercut** (version 1.1) adds three things to Auctionator's **Selling** tab. It needs [Auctionator](https://www.curseforge.com/wow/addons/auctionator).
 
 - **Undercut button**, next to Post: sets the buyout to the current lowest Auction House price minus 1 copper and posts 5 of the item for 8 hours in one click (fewer if you have less). It uses Auctionator's normal Post, so its low-price warnings still apply. If you still have more of the item, it's selected again so you can click again.
 - **Auto-refresh checkbox**, next to the refresh button: re-checks prices every 2 seconds while the tab is open, and plays an airhorn when someone lists the item cheaper than your cheapest auction. The airhorn sound comes from ForeverAuras; without it you hear the raid warning sound instead.
+- **Ctrl+click buyout:** Ctrl+left-click a listing in the **Current Prices** list to buy that whole listing at once, with no confirmation. For stackable goods (cloth, ore and so on), the purchase only goes through if the server's total is no more than the listing showed. While this is on, it replaces Auctionator's Ctrl+click preview in that list.
 
 You can change the undercut amount, how many items each click posts, the duration (2, 8 or 24 hours), the refresh pace and the airhorn in Options → AddOns → Auctionator Undercut, or with `/undercut`.
 

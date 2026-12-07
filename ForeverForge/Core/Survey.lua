@@ -730,7 +730,7 @@ end
 function S.SchemaOption()
     if not S.READY then return nil end
     return {
-        key = "survey.share", type = "toggle", default = true,
+        key = "survey.share", type = "toggle", default = false,
         name = "Help map WoW Forever",
         desc = "Notes facts about the game world while you play - quest givers, quest objectives and rewards, drops, vendors, trainers, flight paths - and passes them to ForeverForge's collector character with a hidden addon message. The cleaned-up data comes back to everyone in updates (quest help, drop rates, a loot browser). Never your name, your character, your realm, chat or anything about other players. Off deletes anything waiting to be sent. For all your characters.",
         keywords = "survey map mapping data quest helper questie loot drop rates privacy collect share world help",

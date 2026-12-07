@@ -34,7 +34,7 @@ local MAX_MORE_PAGES = 10   -- extra result pages for non-commodity items
 local HISTORY_LIMIT = 5000  -- keep the SavedVariables file a sane size
 
 local AH = C_AuctionHouse
-local Scraper = {state = "idle", trace = {}, autoOnOpen = true}  -- autoOnOpen: scan when the AH opens
+local Scraper = {state = "idle", trace = {}, autoOnOpen = false}  -- autoOnOpen: scan when the AH opens (off: only /frost scan or Scan())
 local frame = CreateFrame("Frame")
 local db
 

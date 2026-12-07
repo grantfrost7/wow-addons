@@ -1356,7 +1356,7 @@ end
 function Page:Options()
     local opts = {
         shared({
-            key = "alts.enabled", type = "toggle", default = true, easy = true,
+            key = "alts.enabled", type = "toggle", default = false, easy = true,
             name = "Alt-aware features",
             desc = "The suite knows your other characters: who has an item, gear that's an upgrade for an alt, the bags' Alts section, mail and shopping for them. Off: everything works for this character only.",
             keywords = "alt alts characters other characters alt aware master switch on off mule bank alt focus stale",

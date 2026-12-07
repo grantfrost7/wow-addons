@@ -218,7 +218,7 @@ local CORE_SCHEMA = {
                 onClick = function() if F.Locks then F.Locks.SetAll(false) end end,
             },
             {
-                key = "general.coreExtras", type = "toggle", default = true,
+                key = "general.coreExtras", type = "toggle", default = false,
                 name = "Core extras",
                 desc = "The core's own changes to the game: automations (shop, repairs, quests, auto loot), tweaks, the shop window, chat cleanup, low supply warnings, item tooltip lines, yes/no boxes at the mouse and the like. Off: only your installed ForeverForge addons change the game - every one of those reads as off (greyed out below) while the settings you chose are kept, so turning this back on restores them. What an installed addon uses stays on: upgrade arrows (Bags, UI) and the sale alert (Auction). Some take effect after a reload.",
                 keywords = "core extras features turn off all disable only modules minimal plain vanilla blizzard default automations tweaks",
@@ -254,13 +254,13 @@ local CORE_SCHEMA = {
                 keywords = "font global every window readable accessibility dyslexia lexend atkinson hyperlegible typeface sharedmedia",
             },
             {
-                key = "general.skinNotice", type = "toggle", default = true,
+                key = "general.skinNotice", type = "toggle", default = false,
                 name = "Skins notice at login",
                 desc = "Show the \"Skins are now available\" box when you log in, with a button to switch.",
                 keywords = "skin skins notice popup login reminder welcome",
             },
             {
-                key = "general.quickSettings", type = "toggle", default = true,
+                key = "general.quickSettings", type = "toggle", default = false,
                 name = "Alt + right-click opens settings",
                 desc = "Hold Alt and anything of ForeverForge's under the mouse gets an outline and its name - a unit frame's power bar, an action bar, the bag window. Alt + right-click it and this window opens right at its settings. (Alt + left-click keeps doing what it did: self-cast on action bars.)",
                 keywords = "alt right click quick settings find open jump shortcut hover outline",
@@ -297,7 +297,7 @@ local CORE_SCHEMA = {
                 keywords = "escape close keybind",
             },
             {
-                key = "general.offerSetup", type = "toggle", default = true,
+                key = "general.offerSetup", type = "toggle", default = false,
                 name = "Offer my setup on new characters",
                 desc = "A new character's first login opens a window to copy your UI from another character, or paste one from another account.",
                 keywords = "setup copy clone profile alt new character import export layout keybinds",
@@ -661,7 +661,7 @@ local CORE_SCHEMA = {
             },
             F.Options.Header("NPCS", { key = "auto.headNpcs", keywords = "npc portrait voice talk read aloud" }),
             {
-                key = "general.npcBust", type = "toggle", default = true,
+                key = "general.npcBust", type = "toggle", default = false,
                 name = "Portrait flies in",
                 desc = "When you talk to a shopkeeper or trainer, their 3D bust flies from where you clicked them into the window's portrait.",
                 keywords = "npc portrait bust model animation fly zoom vendor merchant trainer",
@@ -1100,7 +1100,7 @@ local CORE_SCHEMA = {
                 onClick = function() F.Accounts:ShowPaste() end,
             },
             {
-                key = "accounts.sync", type = "toggle", default = true,
+                key = "accounts.sync", type = "toggle", default = false,
                 name = "Sync with linked accounts automatically",
                 desc = "Whenever a character of the same faction on a linked account is online at the same time as you, the two swap gold and item counts in the background. Off: only pasting updates them.",
                 keywords = "account accounts sync automatic link update other",
@@ -1159,7 +1159,7 @@ local CORE_SCHEMA = {
         desc = "Things that only matter while Forever is in beta.",
         options = {
             {
-                key = "betaTest.smallReporter", type = "toggle", default = true,
+                key = "betaTest.smallReporter", type = "toggle", default = false,
                 name = "Small bug reporter",
                 desc = "Blizzard's big Issue Reporter box becomes one small i button. Click it to report a bug; drag it anywhere.",
                 keywords = "beta issue reporter bug report feedback small icon ptr",
@@ -1200,7 +1200,7 @@ local CORE_SCHEMA = {
         desc = "Addons cannot reach the internet, so update hints come from other players running the suite.",
         options = {
             {
-                key = "updates.peerCheck", type = "toggle", default = true,
+                key = "updates.peerCheck", type = "toggle", default = false,
                 name = "Version checking",
                 desc = "Compare versions with guild and group members and flag when someone has a newer build.",
                 keywords = "update version outdated peer guild party",
@@ -1226,7 +1226,7 @@ local CORE_SCHEMA = {
                 keywords = "share privacy other players who uses foreverforge group lfg",
             },
             {
-                key = "peers.show", type = "toggle", default = true,
+                key = "peers.show", type = "toggle", default = false,
                 name = "Show who uses ForeverForge",
                 desc = "The ForeverForge logo in the corner of the tooltip of a player who uses it, and by their name on their LFG Bulletin Board posts. Hold Ctrl over them to see which ForeverForge addons they use, when they share that.",
                 keywords = "tooltip mark lfg bulletin board group who uses foreverforge ctrl",

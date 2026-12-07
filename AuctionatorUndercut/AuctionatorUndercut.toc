@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Auctionator Undercut
-## Notes: Adds an Undercut button and Auto-refresh to Auctionator's Selling tab. Settings: /undercut
-## Version: 1.0
+## Notes: Adds an Undercut button, Auto-refresh and Ctrl+click buyout to Auctionator's Selling tab. Settings: /undercut
+## Version: 1.1
 ## Dependencies: Auctionator
 ## SavedVariables: AuctionatorUndercutDB
 

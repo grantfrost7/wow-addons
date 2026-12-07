@@ -852,7 +852,7 @@ function SF.SchemaOptions()
             end,
         },
         {
-            key = "shops.share", type = "toggle", default = true,
+            key = "shops.share", type = "toggle", default = false,
             name = "Share vendors with other ForeverForge users",
             desc = "The vendors you open go to other ForeverForge users, and theirs come to you - that's how the lists fill in. Only what a vendor sells, its prices, where it stands and when it was seen are sent, as hidden addon messages - nothing shows in chat, and nothing about you or your characters. Everyone on your ruleset and faction shares the list. A newer visit to a vendor replaces an older one. Off: you keep only the vendors your own characters open.",
             keywords = "share sharing vendors shops network other users players community send receive hidden addon messages",

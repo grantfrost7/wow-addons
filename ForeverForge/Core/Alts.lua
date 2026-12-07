@@ -106,7 +106,7 @@ F.Alts = Alts
 
 -- Settings fallbacks (Walord's decisions, 10-11).
 local DEFAULTS = {
-    ["alts.enabled"] = true, ["alts.staleDays"] = 7, ["alts.detailKey"] = "shift",
+    ["alts.enabled"] = false, ["alts.staleDays"] = 7, ["alts.detailKey"] = "shift",
     ["alts.levelWindow"] = 5, ["alts.includeDays"] = 30,
 }
 

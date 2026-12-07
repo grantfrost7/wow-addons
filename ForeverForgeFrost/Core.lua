@@ -408,32 +408,11 @@ end
 
 ------------------------------------------------------------------ When to scan mats
 
--- Not when the AH opens (selling in Blizzard's window shouldn't wait behind
--- 16 searches): FrostScraper's own scan on open is switched off, and the mats
--- are scanned when you go sniping instead - the "ForeverForge AH" button on
--- Blizzard's window (Window:UseOurs), or opening the Sniper or DE Values tab
--- (which also covers ForeverForge's window opening by itself). Skipped while
--- a scan runs or when every mat was priced in the last few minutes.
--- RESCAN MATS still scans whenever you press it.
-Frost.SKIP_RESCAN = 5 * 60
+-- Only when you ask (1.7.3): RESCAN MATS on the DE Values tab (or
+-- FrostScraper's /frost scan). Nothing scans by itself - not the AH opening
+-- (FrostScraper's own scan on open is switched off), not the "ForeverForge
+-- AH" button, not opening the Sniper or DE Values tab.
 if FrostScraper.SetAutoScanOnOpen then FrostScraper.SetAutoScanOnOpen(false) end
-
-local function scanForSniping()
-    if FrostScraper.IsScanning() then return end
-    if Frost.DataAge() < Frost.SKIP_RESCAN then return end
-    FrostScraper.Scan()
-end
-Frost.ScanForSniping = scanForSniping
-
-local Window = A.Window
-if Window then
-    if Window.UseOurs then hooksecurefunc(Window, "UseOurs", scanForSniping) end
-    if Window.Select then
-        hooksecurefunc(Window, "Select", function(_, key)
-            if key == "snipe" or key == "frostde" then scanForSniping() end
-        end)
-    end
-end
 
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("ADDON_LOADED")
